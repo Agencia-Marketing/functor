@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased;
+}
+
+/* Eyebrow pill label */
+.eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+}
+.eyebrow::before {
+  content: "";
+  @apply h-1.5 w-1.5 rounded-full bg-accent;
+}
+
+/* Big serif display heading */
+.display {
+  @apply font-display font-bold leading-[0.95] tracking-tight;
+}
+
+/* Blue period accent at end of headings */
+.dot {
+  @apply text-accent;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-dark;
+}
+.btn-ghost {
+  @apply btn border border-accent/40 text-accent hover:border-accent;
+}
+.btn-dark {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+
+/* Card */
+.card {
+  @apply rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.12)];
+}
+
+/* ---- 3D stage: holds the real-time WebGL canvas (see Scene3D) ---- */
+.hero-stage {
+  @apply relative flex items-center justify-center;
+}
+
+/* annotation dotted leader line */
+.leader {
+  @apply text-[11px] text-muted;
+}
+.leader-dot {
+  @apply inline-block h-1.5 w-1.5 rounded-full bg-accent align-middle;
+}
