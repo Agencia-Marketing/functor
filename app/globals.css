@@ -58,6 +58,18 @@ body {
   @apply relative flex items-center justify-center;
 }
 
+/* ---- Decorative 3D renders (see Shape3D) ---- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none; }
+}
+
 /* annotation dotted leader line */
 .leader {
   @apply text-[11px] text-muted;

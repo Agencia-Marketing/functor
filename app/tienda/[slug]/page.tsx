@@ -2,7 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, services, formatPrice } from "@/lib/catalog";
 import AddToCart from "@/components/AddToCart";
+import Shape3D, { type ShapeName } from "@/components/Shape3D";
 import { IconArrow } from "@/components/Icons";
+
+const shapeByCategory: Record<string, ShapeName> = {
+  Web: "cubo",
+  Performance: "atomo",
+  Automatización: "heptagono",
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -29,7 +36,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="mt-8 grid gap-12 lg:grid-cols-2">
           {/* visual */}
           <div className="hero-stage h-72 rounded-2xl bg-paper lg:h-[28rem]">
-            <div className="glow-soft chrome-ring spin-slow h-56 w-56" />
+            <Shape3D
+              name={shapeByCategory[svc.category] ?? "heptagono"}
+              float
+              priority
+              decorative={false}
+              className="h-56 w-56 lg:h-72 lg:w-72"
+              sizes="(max-width: 1024px) 224px, 288px"
+            />
             <span className="absolute bottom-6 left-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
               Functor · {svc.category}
             </span>

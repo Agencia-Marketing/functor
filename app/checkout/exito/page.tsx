@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ClearCart from "@/components/ClearCart";
+import Shape3D from "@/components/Shape3D";
 import { IconArrow } from "@/components/Icons";
 
 export const metadata = { title: "Pago confirmado — Functor Studio" };
@@ -9,9 +10,13 @@ export default function ExitoPage() {
     <section>
       <ClearCart />
       <div className="mx-auto max-w-2xl px-6 py-24 text-center">
-        <div className="hero-stage mx-auto mb-10 h-40">
-          <div className="glow-soft chrome-ring h-32 w-32" />
-        </div>
+        <Shape3D
+          name="atomo"
+          float
+          priority
+          className="mx-auto mb-10 h-44 w-44"
+          sizes="176px"
+        />
         <span className="eyebrow">Pago confirmado</span>
         <h1 className="display mt-6 text-5xl">
           ¡Gracias por confiar en Functor<span className="dot">.</span>

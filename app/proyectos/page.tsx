@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Shape3D from "@/components/Shape3D";
 import { IconArrow, IconCube, IconSpark, IconBrand, IconAutomation, IconGlobe } from "@/components/Icons";
 
 const projects = [
@@ -32,8 +33,14 @@ const more = [
 
 export default function ProyectosPage() {
   return (
-    <section className="border-b border-line">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
+    <section className="relative overflow-hidden border-b border-line">
+      <Shape3D
+        name="aros"
+        float
+        className="pointer-events-none absolute -right-16 -top-10 hidden h-80 w-80 opacity-50 lg:block"
+        sizes="320px"
+      />
+      <div className="relative mx-auto max-w-7xl px-6 py-16 lg:py-20">
         {/* header */}
         <span className="eyebrow">Proyectos que generan impacto</span>
         <div className="mt-6 grid items-end gap-8 lg:grid-cols-2">

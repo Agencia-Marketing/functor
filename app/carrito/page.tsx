@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/components/CartContext";
 import { formatPrice } from "@/lib/catalog";
+import Shape3D from "@/components/Shape3D";
 import { IconArrow } from "@/components/Icons";
 
 // Pagos reales solo si se activan por env. En desarrollo: modo demo (sin Stripe).
@@ -52,6 +53,7 @@ export default function CarritoPage() {
 
         {items.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-line bg-paper p-12 text-center">
+            <Shape3D name="aro" float className="mx-auto mb-6 h-40 w-40" sizes="160px" />
             <p className="text-muted">Tu carrito está vacío.</p>
             <Link href="/tienda" className="btn-primary mt-6">
               Ver servicios <IconArrow />
